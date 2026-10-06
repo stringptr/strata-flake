@@ -40,10 +40,10 @@ rustPlatform.buildRustPackage rec {
     owner = "lgse";
     repo = "strata";
     rev = "v${version}";
-    hash = "sha256-1t7eFZY3gqPqsJ8FbQkMSKmfOHB5z1RUWgI/ksBcaEQ=";
+    hash = "sha256-RSTEgtfDYYGxXef1J22NMGpmgjObg3T6APZqfSyfNPY=";
   };
 
-  cargoHash = "sha256-CUyZ0FfzrVAFGOyuPuHRWijHB37qoQMbyRKqyaLU6ac=";
+  cargoHash = "sha256-0nMfswOfyXiwIWF0Xne61jGwPdU/gMo6Wt6JGZEfrJw=";
 
   nativeBuildInputs = [
     pkg-config
