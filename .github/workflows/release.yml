@@ -13,5 +13,5 @@ jobs:
         with:
           name: stringptr
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
-      - run: nix-build
+      - run: nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'
       - run: nix-shell --run "echo OK"
