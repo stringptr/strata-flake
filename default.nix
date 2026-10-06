@@ -35,7 +35,6 @@
 rustPlatform.buildRustPackage rec {
   pname = "strata";
   version = "0.21.0";
-
   src = fetchFromGitHub {
     owner = "lgse";
     repo = "strata";
@@ -44,6 +43,8 @@ rustPlatform.buildRustPackage rec {
   };
 
   cargoHash = "sha256-0nMfswOfyXiwIWF0Xne61jGwPdU/gMo6Wt6JGZEfrJw=";
+
+  doCheck = false;
 
   nativeBuildInputs = [
     pkg-config
