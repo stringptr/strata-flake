@@ -25,5 +25,15 @@
         default = pkgs.callPackage ./default.nix { };
         strata = pkgs.callPackage ./default.nix { };
       });
+
+      nixosModules = {
+        default = import ./modules/nixos.nix { flake = self; };
+        strata = self.nixosModules.default;
+      };
+
+      homeManagerModules = {
+        default = import ./modules/home-manager.nix { flake = self; };
+        strata = self.homeManagerModules.default;
+      };
     };
 }

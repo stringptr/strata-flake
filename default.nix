@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   wrapGAppsHook4,
+  desktop-file-utils,
   gtk4,
   glib,
   gdk-pixbuf,
@@ -50,7 +51,24 @@ rustPlatform.buildRustPackage rec {
     pkg-config
     wrapGAppsHook4
     rustPlatform.bindgenHook
+    desktop-file-utils
   ];
+
+  postInstall = ''
+    install -Dm644 "$src/data/io.github.lgse.Strata.desktop" \
+      "$out/share/applications/io.github.lgse.Strata.desktop"
+    install -Dm644 "$src/data/icons/scalable/apps/io.github.lgse.Strata.svg" \
+      "$out/share/icons/hicolor/scalable/apps/io.github.lgse.Strata.svg"
+    install -Dm644 "$src/data/io.github.lgse.Strata.FileManager1.service" \
+      "$out/share/strata/io.github.lgse.Strata.FileManager1.service"
+
+    substituteInPlace "$out/share/applications/io.github.lgse.Strata.desktop" \
+      --replace-fail 'Exec=strata %U' "Exec=$out/bin/strata %U"
+    substituteInPlace "$out/share/strata/io.github.lgse.Strata.FileManager1.service" \
+      --replace-fail 'Exec=/usr/bin/strata ' "Exec=$out/bin/strata "
+
+    desktop-file-validate "$out/share/applications/io.github.lgse.Strata.desktop"
+  '';
 
   buildInputs = [
     # GTK / GLib stack (glib provides gio, gobject, gmodule, etc.)
