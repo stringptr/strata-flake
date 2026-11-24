@@ -35,7 +35,7 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "strata";
-  version = "1.1.1";
+  version = "1.2.1";
   src = fetchFromGitHub {
     owner = "lgse";
     repo = "strata";
