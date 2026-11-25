@@ -1,5 +1,6 @@
 {
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.strata.url = "github:lgse/strata";
 
   nixConfig = {
     extra-substituters = [
@@ -12,18 +13,17 @@
   };
 
   outputs =
-    { self, nixpkgs }:
+    { self, nixpkgs, strata }:
     let
       systems = [
         "x86_64-linux"
         "aarch64-linux"
       ];
-      forAll = f: nixpkgs.lib.genAttrs systems (s: f nixpkgs.legacyPackages.${s});
     in
     {
-      packages = forAll (pkgs: {
-        default = pkgs.callPackage ./default.nix { };
-        strata = pkgs.callPackage ./default.nix { };
+      packages = nixpkgs.lib.genAttrs systems (system: {
+        default = strata.packages.${system}.default;
+        strata = strata.packages.${system}.strata;
       });
 
       nixosModules = {
