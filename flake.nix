@@ -1,6 +1,9 @@
 {
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  inputs.strata.url = "github:lgse/strata";
+  inputs.strata = {
+    url = "github:lgse/strata";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   nixConfig = {
     extra-substituters = [
@@ -13,7 +16,11 @@
   };
 
   outputs =
-    { self, nixpkgs, strata }:
+    {
+      self,
+      nixpkgs,
+      strata,
+    }:
     let
       systems = [
         "x86_64-linux"
